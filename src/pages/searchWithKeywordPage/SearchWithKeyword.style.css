@@ -20,3 +20,7 @@
 .artistsContainer{
     width: 100%;
 }
+
+.noimg{
+    object-fit: none;
+}

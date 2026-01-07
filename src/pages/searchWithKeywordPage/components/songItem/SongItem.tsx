@@ -128,7 +128,6 @@ const SongItem = ({img, name, artist, duration, uri}: SongItemProps) => {
                 key={index}
                 className="playlistItem"
                 onClick={() => {
-                  console.log('추가:', uri, playlist);
                   setOpen(false);
                   addSongToPlaylist(uri, item.id)
                 }}

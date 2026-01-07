@@ -28,7 +28,7 @@ const SearchWithKeywordPage = () => {
     type: [SEARCH_TYPE.Track, SEARCH_TYPE.Album, SEARCH_TYPE.Playlist, SEARCH_TYPE.Show, SEARCH_TYPE.Episode, SEARCH_TYPE.Audiobook, SEARCH_TYPE.Artist],
     limit: 10
   });
-console.log(playlists);
+
   useEffect(() => {
     if(data?.pages[0]){
       if(data.pages[0].tracks){
@@ -66,7 +66,7 @@ console.log(playlists);
   if(tracks?.items.length === 0 && albums?.items.length === 0 && artists?.items.length === 0 && episodes?.items.length === 0 && playlists?.items.length === 0){
     return <Alert severity="warning" style={{marginTop: '15px'}}>'{keyword}'에 대한 검색 결과가 없습니다.</Alert>
   }
-
+console.log(artists)
   return (
     <div className='searchKeywordContainer'>
       <Grid container spacing={2} marginTop="24px">
@@ -93,7 +93,7 @@ console.log(playlists);
                     display="flex"
                   >
                     <ArtistCard
-                      image={item.images?.[0].url}
+                      image={item.images?.[0]?.url}
                       name={item.name}
                     />
                   </Grid>
@@ -112,7 +112,7 @@ console.log(playlists);
                     display="flex"
                   >
                     <OtherCard
-                      image={item.images?.[0].url}
+                      image={item.images?.[0]?.url}
                       name={item.name}
                       info={item.release_date ? `${moment(item.release_date).format('yyyy')} • ${item.artists[0].name}` : item.artists[0].name}
                     />
@@ -132,7 +132,7 @@ console.log(playlists);
                     display="flex"
                   >
                     <OtherCard
-                      image={item.images?.[0].url}
+                      image={item.images?.[0]?.url}
                       name={item.name}
                       info={item.release_date ? `${moment(item.release_date).format('yyyy-MM')} • ${moment(item.duration_ms).format('mm')}분` : `${moment(item.duration_ms).format('mm')}분`}
                     />
@@ -152,7 +152,7 @@ console.log(playlists);
                     display="flex"
                   >
                     <OtherCard
-                      image={item.images?.[0].url}
+                      image={item.images?.[0]?.url}
                       name={item.name}
                       info={item.owner ? `만든 사람: ${item.owner.display_name}` : `만든 사람: Unknown`}
                     />
